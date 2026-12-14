@@ -1,3 +1,27 @@
+CREATE TABLE moto (
+    id_moto INT AUTO_INCREMENT PRIMARY KEY,
+    immatriculation VARCHAR(30) NOT NULL UNIQUE,
+    marque VARCHAR(50) NOT NULL,
+    versement_minimum DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE livreur (
+    id_livreur INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100) NOT NULL,
+    telephone VARCHAR(20)
+);
+
+CREATE TABLE depot (
+    id_depot INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE zone (
+    id_zone INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL UNIQUE
+);
+
 -- 1. MOTOS ET LIVREURS
 -- La cooperative possede plusieurs motos.
 -- La cooperative possede plusieurs livreurs.

@@ -57,9 +57,9 @@
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
 | [X] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | ETU004854 | fait | je n;ai pas vraiment compris l'etape |
-| [X] | Modèle conceptuel de données (MCD) dessiné | fais | fait | pas capable de faire la photo et tout j'ai donne ma base deja faite en broillon a l'Ia et l'a demande de generer|
-| [ ] | Modèle logique de données (MLD) rédigé | | À faire | |
-| [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | À faire | |
+| [X] | Modèle conceptuel de données (MCD) dessiné | ETU004854 | fait | pas capable de faire la photo et tout j'ai donne ma base deja faite en broillon a l'Ia et l'a demande de generer|
+| [X] | Modèle logique de données (MLD) rédigé | ETU004854 | faits | c'etait sur papier|
+| [X] | Tables de référence : motos, livreurs, dépôts, zones de livraison | ETU004854 | fait | |
 | [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | À faire | |
 | [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | À faire | |
 | [ ] | Table des pannes de moto (date de début, date de fin) | | À faire | |
