@@ -47,8 +47,8 @@
 |---|---|---|---|---|
 | [X] | Dépôt Git créé et partagé avec l'enseignant | ETU004643 | Fait | Tout va bien |
 | [X] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | ETU004854 | Fait | Fait |
-| [ ] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | | À faire | |
-| [ ] | Connexion à la base configurée et testée | | À faire | |
+| [X] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | ETU004643 | À faire | Copie coller |
+| [X] | Connexion à la base configurée et testée | ETU004643| À faire | C'est la copie du TP etudiant |
 | [ ] | Répartition des tâches entre les deux membres du binôme | | À faire | |
 | [ ] | Lecture complète du sujet et liste des questions au besoin | | À faire | |
 
