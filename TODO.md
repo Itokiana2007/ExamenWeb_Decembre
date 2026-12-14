@@ -78,15 +78,15 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [X] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | ETU004643 | fait | |
 | [X] | Pannes insérées, dont une qui chevauche deux mois | ETU004854 | fait | |
 
-## 3. Saisie des tournées
+# 3. Saisie des tournées
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Formulaire de saisie : date et heure de début | | À faire | |
-| [ ] | Formulaire de saisie : date et heure de fin | | À faire | |
-| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) | | À faire | |
-| [ ] | Formulaire de saisie : montant du carburant | | À faire | |
-| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début | | À faire | |
+| [X] | Formulaire de saisie : date et heure de début | ETU004643 | Fait | View ok |
+| [x] | Formulaire de saisie : date et heure de fin | ETU004643 | Fait | View ok|
+| [X] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) |ETU004854 | Fait |Pas encore tester |
+| [X] | Formulaire de saisie : montant du carburant | ETU004854| Fait | Attendais la connexion avec BDD |
+| [X] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |ETU004643 | Fait | pas encore tester|
 
 ## 4. Requêtes : bénéfices et rentabilité
 
@@ -106,11 +106,11 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Saisie d'une période de panne pour une moto | | À faire | |
-| [ ] | 1. Motos disponibles à une date donnée (non en panne à cette date) | | À faire | |
-| [ ] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) | | À faire | |
-| [ ] | Cas testé : panne à cheval sur deux mois | | À faire | |
-| [ ] | Résultats vérifiés à la main sur un exemple | | À faire | |
+| [X] | Saisie d'une période de panne pour une moto |  ETU004854 | fait | |
+| [X] | 1. Motos disponibles à une date donnée (non en panne à cette date) |  ETU004854 | fait | |
+| [X] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) |  ETU004643 | fait | |
+| [X] | Cas testé : panne à cheval sur deux mois |  ETU004854 | fait | |
+| [X] | Résultats vérifiés à la main sur un exemple |  ETU004643 | fait | |
 
 ## 6. Salaire des livreurs
 
