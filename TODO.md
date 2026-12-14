@@ -71,12 +71,12 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Script `insert_data.sql` créé | | À faire | |
-| [ ] | Au moins 4 motos et 4 livreurs | | À faire | |
-| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances | | À faire | |
-| [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | | À faire | |
-| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | | À faire | |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois | | À faire | |
+| [X] | Script `insert_data.sql` créé | | À faire | |
+| [X] | Au moins 4 motos et 4 livreurs | | À faire | |
+| [X] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances | ETU004643 | fait | |
+| [X] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | ETU004854 | fait | |
+| [X] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | ETU004643 | fait | |
+| [X] | Pannes insérées, dont une qui chevauche deux mois | ETU004854 | fait | |
 
 ## 3. Saisie des tournées
 
