@@ -1,3 +1,83 @@
+-- salaires journaliers
+CREATE TABLE IF NOT EXISTS salaire_journalier (
+    id_salaire INT AUTO_INCREMENT PRIMARY KEY,
+    date_salaire DATE NOT NULL,
+    moto_id INT NOT NULL,
+    livreur_id INT NOT NULL,
+    versement_total DECIMAL(12,2) NOT NULL,
+    minimum_applique DECIMAL(12,2) NOT NULL,
+    taux_applique DECIMAL(5,4) NOT NULL,
+    montant_salaire DECIMAL(12,2) NOT NULL,
+
+    FOREIGN KEY (moto_id) REFERENCES moto(id_moto),
+    FOREIGN KEY (livreur_id) REFERENCES livreur(id_livreur),
+    CHECK (versement_total >= 0),
+    CHECK (minimum_applique >= 0),
+    CHECK (taux_applique >= 0 AND taux_applique <= 1),
+    CHECK (montant_salaire >= 0),
+    UNIQUE (date_salaire, moto_id, livreur_id)
+);
+
+-- distances
+CREATE TABLE IF NOT EXISTS distance (
+    id_distance INT AUTO_INCREMENT PRIMARY KEY,
+    depot_id INT NOT NULL,
+    zone_id INT NOT NULL,
+    km DECIMAL(10,2) NOT NULL CHECK (km > 0),
+    FOREIGN KEY (depot_id) REFERENCES depot(id_depot),
+    FOREIGN KEY (zone_id) REFERENCES zone(id_zone),
+    UNIQUE (depot_id, zone_id)
+);
+
+
+-- tournees
+CREATE TABLE IF NOT EXISTS tournee (
+    id_tournee INT AUTO_INCREMENT PRIMARY KEY,
+    date_debut DATETIME NOT NULL,
+    date_fin DATETIME NOT NULL,
+    recette DECIMAL(12,2) NOT NULL CHECK (recette >= 0),
+    carburant DECIMAL(12,2) NOT NULL CHECK (carburant >= 0),
+    km DECIMAL(10,2) NOT NULL CHECK (km > 0),
+    moto_id INT NOT NULL,
+    livreur_id INT NOT NULL,
+    depot_id INT NOT NULL,
+    zone_id INT NOT NULL,
+    FOREIGN KEY (moto_id) REFERENCES moto(id_moto),
+    FOREIGN KEY (livreur_id) REFERENCES livreur(id_livreur),
+    FOREIGN KEY (depot_id) REFERENCES depot(id_depot),
+    FOREIGN KEY (zone_id) REFERENCES zone(id_zone),
+    CHECK (date_fin >= date_debut)
+);
+
+-- pannes
+CREATE TABLE IF NOT EXISTS panne (
+    id_panne INT AUTO_INCREMENT PRIMARY KEY,
+    moto_id INT NOT NULL,
+    date_debut DATE NOT NULL,
+    date_fin DATE,
+    motif VARCHAR(255),
+    FOREIGN KEY (moto_id) REFERENCES moto(id_moto),
+    CHECK (date_fin IS NULL OR date_fin >= date_debut)
+);
+
+-- historique de taux de salaire
+CREATE TABLE IF NOT EXISTS taux_salaire (
+    id_taux INT AUTO_INCREMENT PRIMARY KEY,
+    date_debut DATE NOT NULL UNIQUE,
+    taux_bas DECIMAL(5,4) NOT NULL DEFAULT 0.0800,
+    taux_haut DECIMAL(5,4) NOT NULL DEFAULT 0.2500,
+    commentaire VARCHAR(255),
+    CHECK (taux_bas >= 0 AND taux_bas <= 1),
+    CHECK (taux_haut >= 0 AND taux_haut <= 1)
+);
+
+-- Taux initiaux : 8 % et 25 %
+INSERT INTO taux_salaire
+    (date_debut, taux_bas, taux_haut, commentaire)
+VALUES
+    ('2026-12-14', 0.0800, 0.2500, 'Taux initiaux');
+
+
 CREATE TABLE moto (
     id_moto INT AUTO_INCREMENT PRIMARY KEY,
     immatriculation VARCHAR(30) NOT NULL UNIQUE,

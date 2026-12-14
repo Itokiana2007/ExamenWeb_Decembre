@@ -60,10 +60,10 @@
 | [X] | Modèle conceptuel de données (MCD) dessiné | ETU004854 | fait | pas capable de faire la photo et tout j'ai donne ma base deja faite en broillon a l'Ia et l'a demande de generer|
 | [X] | Modèle logique de données (MLD) rédigé | ETU004854 | faits | c'etait sur papier|
 | [X] | Tables de référence : motos, livreurs, dépôts, zones de livraison | ETU004854 | fait | |
-| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | À faire | |
-| [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | À faire | |
-| [ ] | Table des pannes de moto (date de début, date de fin) | | À faire | |
-| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | | À faire | |
+| [X] | Distance en km définie par couple (dépôt de départ, zone de livraison) | ETU004854 | fait | |
+| [X] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | ETU004854 | fait | |
+| [X] | Table des pannes de moto (date de début, date de fin) | | À faire | |
+| [X] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | ETU004854 | fait | |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
 
