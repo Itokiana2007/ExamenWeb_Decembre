@@ -116,13 +116,13 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Saisie du versement minimum par moto | | À faire | |
-| [ ] | Versement du jour = total des recettes de la moto pour la journée | | À faire | |
-| [ ] | Règle : 25 % du versement si versement ≥ minimum | | À faire | |
-| [ ] | Règle : 8 % du versement si versement < minimum | | À faire | |
-| [ ] | Pourcentages (25 % et 8 %) modifiables depuis l'application | | À faire | |
-| [ ] | Affichage du salaire journalier de chaque livreur | | À faire | |
-| [ ] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés | | À faire | |
+| [X] | Saisie du versement minimum par moto | ETU004643 | fait | |
+| [X] | Versement du jour = total des recettes de la moto pour la journée | ETU004643 | fait | |
+| [X] | Règle : 25 % du versement si versement ≥ minimum | ETU004643 | fait | |
+| [X] | Règle : 8 % du versement si versement < minimum |  ETU004854 | fait | |
+| [X] | Pourcentages (25 % et 8 %) modifiables depuis l'application |  ETU004854 | fait | |
+| [X] | Affichage du salaire journalier de chaque livreur |  ETU004854 | fait | |
+| [X] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés |  ETU004854 | fait | |
 
 Indice de conception : conserver l'historique des paramètres avec une date d'application, ou enregistrer le pourcentage utilisé au moment du calcul.
 
