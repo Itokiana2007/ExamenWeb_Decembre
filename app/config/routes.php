@@ -1,8 +1,10 @@
 <?php
 use app\Controllers\TourneeController;
 use app\Controllers\MotoController;
+use app\Controllers\LivreurController;
 
-use app\Middlewares\AuthMiddleware;
+
+
 // Page d'accueil
 Flight::route('GET /' , [TourneeController::class,'accueil']); 
 
@@ -18,3 +20,6 @@ Flight::route('POST /tournees/enregistrer', [TourneeController::class , 'enregis
 
        // moto 
 Flight::route('GET /moto', [MotoController::class, 'liste']); 
+
+       // livreur 
+Flight::route('GET /livreur', [LivreurController::class, 'liste']); 
