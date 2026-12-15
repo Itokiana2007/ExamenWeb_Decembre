@@ -17,5 +17,5 @@ Flight::register('db', PDO::class, [
 Flight::set('flight.views.path', $config['views_path']);
 
 require __DIR__ . '/../app/config/routes.php';
-
+//vody 
 Flight::start();
