@@ -1,21 +1,18 @@
 <?php
+use app\Controllers\TourneeController;
+use app\Middlewares\AuthMiddleware;
+// Page d'accueil
+Flight::route('GET /' , [TourneeController::class,'accueil']); 
 
-// Afficher la liste des tournées
-Flight::route('GET /tournees', [
-    'TourneeController',
-    'liste'
-]);
+
+//Afficher la liste des tournées
+Flight::route('GET /tournees/',      [TourneeController::class,'liste']);
 
 
 // Afficher le formulaire
-Flight::route('GET /tournees/nouveau', [
-    'TourneeController',
-    'formulaire'
-]);
+Flight::route('GET /tournees/ajout',              [TourneeController::class, 'formulaire']);
+
 
 
 // Enregistrer une tournée
-Flight::route('POST /tournees/enregistrer', [
-    'TourneeController',
-    'enregistrer'
-]);
+Flight::route('POST /tournees/enregistrer', [TourneeController::class , 'enregistrer']);

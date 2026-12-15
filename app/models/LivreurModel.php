@@ -1,12 +1,12 @@
 <?php
+namespace app\models;
+use PDO ; 
 
 class LivreurModel {
+    public function __construct(private PDO $db) {}
 
-    public static function getAll() {
-
+    public function getAll(): array {
         $sql = "SELECT * FROM livreur ORDER BY nom";
-
-        return Flight::db()->fetchAll($sql);
+        return $this->db->query( $sql)->fetchAll();
     }
-
 }

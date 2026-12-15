@@ -1,26 +1,27 @@
 <?php
+namespace app\models;
+
+use Flight;
+use PDO; 
 
 class DistanceModel {
+    public function __construct(private PDO $db) {}
 
-    public static function getAll() {
-
+    public function getAll(): array {
         $sql = "SELECT * FROM distance";
-
-        return Flight::db()->fetchAll($sql);
+        return $this->db->query( $sql)->fetchAll();
     }
 
 
-    public static function getDistance($idDepot, $idZone) {
-
-        $sql = "SELECT distance_km
+    public function getDistance($idDepot, $idZone) {
+        $sql = "SELECT km
                 FROM distance
-                WHERE id_depot = ?
-                AND id_zone = ?";
-
-        return Flight::db()->fetchRow($sql, [
-            $idDepot,
-            $idZone
-        ]);
+                WHERE depot_id = ?
+                AND zone_id = ?";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([$idDepot, $idZone]);
+        $count = $stmt->fetchColumn();
+        return $count;
     }
 
 }
