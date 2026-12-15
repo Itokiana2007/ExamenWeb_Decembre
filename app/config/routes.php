@@ -17,4 +17,4 @@ Flight::route('GET /tournees/ajout',  [TourneeController::class, 'formulaire']);
 Flight::route('POST /tournees/enregistrer', [TourneeController::class , 'enregistrer']);
 
        // moto 
-Flight::route('GET /moto', [MotoController::class], 'liste'); 
+Flight::route('GET /moto', [MotoController::class, 'liste']); 
