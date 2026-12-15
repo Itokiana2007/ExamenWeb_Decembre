@@ -10,7 +10,7 @@
     <a href="/tournees/ajout">Ajouter une tournée</a>
     <a href="/tournees/">Voir liste des tournées</a>
     <h3>Voir liste Journalière</h3>
-    <button><a href="/moto/">Moto</a></button>
+    <button><a href="/moto">Moto</a></button>
     <button><a href="/livreur">Livreurs</a></button>
 </body>
 </html>
