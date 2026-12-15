@@ -130,8 +130,8 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Routes définies et documentées | | À faire | |
-| [ ] | Page liste journalière motos / livreurs (requête 1) | | À faire | |
+| [X] | Routes définies et documentées |4854/4643 | Fait | |
+| [X] | Page liste journalière motos / livreurs (requête 1) |4643 | Fait | |
 | [ ] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) | | À faire | |
 | [ ] | Page des tournées les plus rentables par jour (requête 4) | | À faire | |
 | [ ] | Pages pannes : saisie, motos disponibles, taux de pannes | | À faire | |
