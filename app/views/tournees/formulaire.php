@@ -1,8 +1,9 @@
 <div class="container mt-4">
 
     <h2 class="mb-4">Nouvelle tournée</h2>
+
     <form action="/tournees/enregistrer" method="POST">
-       <div class="row">
+        <div class="row">
             <!-- Date de début -->
             <div class="col-md-6 mb-3">
                 <label class="form-label">Date et heure de début</label>
@@ -13,6 +14,8 @@
                     required
                 >
             </div>
+
+
             <!-- Date de fin -->
             <div class="col-md-6 mb-3">
                 <label class="form-label">Date et heure de fin</label>
@@ -20,12 +23,12 @@
                     type="datetime-local"
                     name="date_fin"
                     class="form-control"
-                    required>
+                    required
+                >
             </div>
-        <button type="submit" class="btn btn-primary">
-            Enregistrer la tournée
-        </button>
-         <!-- Livreur -->
+
+
+            <!-- Livreur -->
             <div class="col-md-6 mb-3">
                 <label class="form-label">Livreur</label>
                 <select name="id_livreur" class="form-select" required>
@@ -52,8 +55,33 @@
                 </select>
             </div>
 
-
-            <!-- Dépôt -->
+            <!-- Recette -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Recette (Ar)</label>
+                <input
+                    type="number"
+                    name="recette"
+                    class="form-control"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+            </div>
+            
+            <!-- Carburant -->
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Carburant (Ar)</label>
+                <input
+                    type="number"
+                    name="carburant"
+                    class="form-control"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+            </div>
+        
+                    <!-- Dépôt -->
             <div class="col-md-6 mb-3">
                 <label class="form-label">Dépôt de départ</label>
                 <select name="id_depot" class="form-select" required>
@@ -78,34 +106,10 @@
                         </option>
                     <?php endforeach; ?>
                 </select>
-            </div>
-            <!-- Recette -->
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Recette (Ar)</label>
-                <input
-                    type="number"
-                    name="recette"
-                    class="form-control"
-                    min="0"
-                    step="0.01"
-                    required
-                >
-            </div>
-            <!-- Carburant -->
-            <div class="col-md-6 mb-3">
-                <label class="form-label">Carburant (Ar)</label>
-                <input
-                    type="number"
-                    name="carburant"
-                    class="form-control"
-                    min="0"
-                    step="0.01"
-                    required
-                >
-            </div>
-        </div>
+            </div> 
         <button type="submit" class="btn btn-primary">
             Enregistrer la tournée
         </button>
+    </div>
     </form>
 </div>

@@ -1,30 +1,32 @@
 <?php
-namespace App\Controllers;
-
+namespace app\Controllers;
+use app\models\DistanceModel;
 use app\models\LivreurModel;
 use app\models\MotoModel;
 use app\models\DepotModel;
 use app\models\ZoneModel;
-use Flight; 
+use app\models\TourneeModel;
+use Flight;
+use PDO;
 
 class TourneeController {
 
 
+    public function accueil(){
+        Flight::render("accueil"); 
+    }
     // Afficher le formulaire
-    public static function formulaire() {
+    public static function formulaire():void {
+        $objetEtudiant = new LivreurModel(Flight::db()); 
+        $objetMoto = new MotoModel(Flight::db());
+        $objDepot = new DepotModel(Flight::db());
+        $objZone = new ZoneModel(Flight::db());
 
-        $livreurs = LivreurModel::getAll();
-        $motos = MotoModel::getAll();
-        $depots = DepotModel::getAll();
-        $zones = ZoneModel::getAll();
-
-        Flight::render('tournees/formulaire', [
-            'livreurs' => $livreurs,
-            'motos' => $motos,
-            'depots' => $depots,
-            'zones' => $zones
-        ]);
-
+        $motos = $objetMoto->getAll();
+        $livreurs = $objetEtudiant->getAll();
+        $depots = $objDepot->getAll();
+        $zones = $objZone->getAll();
+        Flight::render('tournees/formulaire', ['livreurs' => $livreurs , 'motos' => $motos , 'zones' => $zones , 'depots'=>$depots]); 
     }
 
 
@@ -56,9 +58,7 @@ class TourneeController {
             empty($idDepot) ||
             empty($idZone)
         ) {
-
             Flight::halt(400, "Veuillez remplir tous les champs.");
-
         }
 
 
@@ -67,9 +67,7 @@ class TourneeController {
         $dateFin = strtotime($fin);
 
         if ($dateDebut === false || $dateFin === false || $dateFin <= $dateDebut) {
-
             Flight::halt(400, "La date de fin doit être postérieure à la date de début.");
-
         }
 
 
@@ -80,32 +78,26 @@ class TourneeController {
             $recette < 0 ||
             $carburant < 0
         ) {
-
             Flight::halt(400, "Les montants doivent être positifs.");
-
         }
 
 
         // Vérifier les conflits du livreur
-        if (TourneeModel::hasConflict($idLivreur, $debut, $fin)) {
-
+        $objTourneeModel = new TourneeModel(Flight::db()); 
+        if ($objTourneeModel->hasConflict($idLivreur, $debut, $fin)) {
             Flight::halt(400, "Ce livreur possède déjà une tournée pendant cette période.");
-
         }
-
 
         // Vérifier que le couple dépôt / zone possède une distance
-        $distance = DistanceModel::getDistance($idDepot, $idZone);
+        $objDistance = new DistanceModel(Flight::db());
+        $distance = $objDistance->getDistance($idDepot, $idZone);
 
         if (!$distance) {
-
             Flight::halt(400, "Aucune distance n'est définie pour ce dépôt et cette zone.");
-
         }
 
-
         // Enregistrement
-        TourneeModel::insert([
+        $objTourneeModel->insert([
             'date_debut' => $debut,
             'date_fin' => $fin,
             'recette' => $recette,
@@ -115,8 +107,6 @@ class TourneeController {
             'id_depot' => $idDepot,
             'id_zone' => $idZone
         ]);
-
-
         // Redirection vers la liste
         Flight::redirect('/tournees');
 
@@ -125,12 +115,8 @@ class TourneeController {
 
     // Afficher la liste des tournées
     public static function liste() {
-
-        $tournees = TourneeModel::getAll();
-
-        Flight::render('tournees/liste', [
-            'tournees' => $tournees
-        ]);
-
+        $objTournee = new TourneeModel(Flight::db());
+        $tournees = $objTournee->getAll();
+        Flight::render('tournees/liste', ['tournees' => $tournees]);
     }
 }

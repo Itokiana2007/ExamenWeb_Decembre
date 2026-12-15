@@ -1,12 +1,11 @@
 <?php
-
+namespace app\models; 
+use PDO; 
 class MotoModel {
-
-    public static function getAll() {
-
+    public function __construct(private PDO $db) {}
+    public function getAll(): array {
         $sql = "SELECT * FROM moto ORDER BY immatriculation";
-
-        return Flight::db()->fetchAll($sql);
+        return $this->db->query( $sql)->fetchAll();
     }
 
 }

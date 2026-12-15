@@ -1,12 +1,10 @@
 <?php
-
+namespace app\models; 
+use PDO; 
 class ZoneModel {
-
-    public static function getAll() {
-
+public function __construct(private PDO $db) {}
+    public function getAll():array {
         $sql = "SELECT * FROM zone ORDER BY nom";
-
-        return Flight::db()->fetchAll($sql);
+        return $this->db->query( $sql)->fetchAll();
     }
-
 }
